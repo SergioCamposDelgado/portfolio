@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sergio Campos Delgado — Full Stack Engineer &amp; Energy Market Operator</title>
+    <meta
+      name="description"
+      content="Portfolio and interactive CV of Sergio Campos Delgado. Full Stack Web Developer (React, FastAPI, Spring Boot) and Electricity Market Operator based in Seville, Spain."
+    />
+    <meta name="author" content="Sergio Campos Delgado" />
+    <meta name="theme-color" content="#08090B" />
+    <meta property="og:title" content="Sergio Campos Delgado — Portfolio &amp; CV" />
+    <meta
+      property="og:description"
+      content="Full Stack Software Engineer &amp; Electricity Market Operator building real-time trading systems, resilient APIs, and production React interfaces."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Prevent flash of incorrect theme before React mounts
+      (function () {
+        try {
+          var saved = localStorage.getItem('scd-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : prefersDark !== false;
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-accent/25 selection:text-ink">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

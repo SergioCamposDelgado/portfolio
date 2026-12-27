@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: var(--surface-bg);
+  --color-elevated: var(--surface-elevated);
+  --color-subtle: var(--surface-subtle);
+  --color-line: var(--border-line);
+  --color-line-strong: var(--border-line-strong);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--signal-accent);
+  --color-accent-ink: var(--signal-accent-ink);
+  --color-amber: var(--signal-amber);
+}
+
+:root {
+  --surface-bg: #f6f5f0;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #eceae2;
+  --border-line: rgba(17, 19, 24, 0.1);
+  --border-line-strong: rgba(17, 19, 24, 0.22);
+  --text-ink: #101217;
+  --text-muted: #525866;
+  --signal-accent: #047857;
+  --signal-accent-ink: #ffffff;
+  --signal-amber: #b45309;
+  --grid-dot: rgba(17, 19, 24, 0.08);
+  --glow-emerald: rgba(5, 150, 105, 0.12);
+  --glow-amber: rgba(217, 119, 6, 0.09);
+}
+
+.dark {
+  --surface-bg: #08090b;
+  --surface-elevated: #0e1116;
+  --surface-subtle: #151a22;
+  --border-line: rgba(255, 255, 255, 0.08);
+  --border-line-strong: rgba(255, 255, 255, 0.18);
+  --text-ink: #f3f5f8;
+  --text-muted: #98a1b2;
+  --signal-accent: #10f5a0;
+  --signal-accent-ink: #04130d;
+  --signal-amber: #f5a623;
+  --grid-dot: rgba(255, 255, 255, 0.07);
+  --glow-emerald: rgba(16, 245, 160, 0.14);
+  --glow-amber: rgba(245, 166, 35, 0.08);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-bg);
+    color: var(--text-ink);
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--surface-bg);
+    color: var(--text-ink);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.bg-signal-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0),
+    radial-gradient(60% 45% at 78% 12%, var(--glow-emerald), transparent 70%),
+    radial-gradient(45% 40% at 15% 24%, var(--glow-amber), transparent 70%);
+  background-size:
+    32px 32px,
+    100% 100%,
+    100% 100%;
+}
+
+.bg-grid-fine {
+  background-image: radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.card-surface {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-line);
+  transition:
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.card-surface:hover {
+  border-color: var(--border-line-strong);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-line-strong);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
