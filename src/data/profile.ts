@@ -1,3 +1,5 @@
+import type { Language } from '@/context/LanguageContext';
+
 export type ProfileLens = 'fullstack' | 'markets';
 
 export interface LocalizedText {
@@ -10,14 +12,23 @@ export interface LocalizedList {
   en: string[];
 }
 
+export interface CvEdition {
+  id: ProfileLens;
+  label: LocalizedText;
+  description: LocalizedText;
+  paths: Record<Language, string>;
+}
+
 export interface ExperienceItem {
   id: string;
   company: string;
+  logoPath: string;
+  linkedinUrl: string;
   role: LocalizedText;
   location: LocalizedText;
   period: LocalizedText;
-  note?: LocalizedText;
   badge?: LocalizedText;
+  note?: LocalizedText;
   highlights: LocalizedList;
   stack: string[];
 }
@@ -27,24 +38,17 @@ export interface EducationItem {
   institution: string;
   degree: LocalizedText;
   period: LocalizedText;
-  modality?: LocalizedText;
   grade?: LocalizedText;
   status: 'in-progress' | 'completed';
 }
 
-export interface SkillGroup {
-  id: string;
-  label: LocalizedText;
-  summary: LocalizedText;
-  items: string[];
-}
-
 export const PROFILE = {
   fullName: 'Sergio Campos Delgado',
-  shortName: 'Sergio Campos',
-  initials: 'SC',
   location: { es: 'Sevilla, España', en: 'Seville, Spain' } as LocalizedText,
   email: 'sergiocamposdelgado06@gmail.com',
+  phone: '+34 722 38 11 26',
+  phoneHref: 'tel:+34722381126',
+  whatsappUrl: 'https://wa.me/34722381126',
   linkedin: 'https://www.linkedin.com/in/sergio-campos-delgado/',
   github: 'https://github.com/SergioCamposDelgado',
   portraitPath: 'images/sergio-portrait.jpg',
@@ -53,50 +57,54 @@ export const PROFILE = {
       id: 'fullstack',
       label: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' },
       description: {
-        es: 'Enfoque en React, FastAPI, Spring Boot, Docker y CI/CD.',
-        en: 'Focused on React, FastAPI, Spring Boot, Docker, and CI/CD.',
+        es: 'React, FastAPI, Spring Boot, Docker y CI/CD.',
+        en: 'React, FastAPI, Spring Boot, Docker, and CI/CD.',
       },
-      filename: 'CV_Sergio_Campos_FullStack.pdf',
-      path: 'cv/CV_Sergio_Campos_FullStack.pdf',
+      paths: {
+        es: 'cv/CV_Sergio_Campos_Delgado_Desarrollador_Full_Stack.pdf',
+        en: 'cv/CV_Sergio_Campos_Delgado_Full_Stack_Developer.pdf',
+      },
     },
     {
       id: 'markets',
       label: { es: 'Operador de Mercado Eléctrico', en: 'Electricity Market Operator' },
       description: {
-        es: 'Enfoque en mercados diarios/intradiarios, datos en tiempo real y Python.',
-        en: 'Focused on day-ahead/intraday markets, real-time data, and Python.',
+        es: 'OMIE Spot, datos en tiempo real y automatización en Python.',
+        en: 'OMIE Spot, real-time data flows, and Python automation.',
       },
-      filename: 'CV_Sergio_Campos_Operador_Electrico.pdf',
-      path: 'cv/CV_Sergio_Campos_Operador_Electrico.pdf',
+      paths: {
+        es: 'cv/CV_Sergio_Campos_Delgado_Operador_Mercado.pdf',
+        en: 'cv/CV_Sergio_Campos_Delgado_Market_Operator.pdf',
+      },
     },
-  ],
+  ] satisfies CvEdition[],
   lenses: {
     fullstack: {
       headline: {
-        es: 'Construyo sistemas en tiempo real que operan dinero, energía y datos críticos.',
-        en: 'I build real-time systems that handle energy, money, and mission-critical data.',
+        es: 'Desarrollo software en tiempo real para el sector energético.',
+        en: 'I build real-time software for the energy market.',
       },
       subheadline: {
-        es: 'Desarrollador Web Full Stack (React · FastAPI · Spring Boot) y Operador de Mercado Eléctrico en Sevilla. Convierto flujos complejos en software rápido, medible y listo para producción.',
-        en: 'Full Stack Web Developer (React · FastAPI · Spring Boot) and Electricity Market Operator based in Seville. I turn complex live data flows into fast, measurable, production-grade software.',
+        es: 'Desarrollador Full Stack (React · FastAPI · Spring Boot) y Operador de Mercado Eléctrico en Sevilla. Construyo aplicaciones y automatizaciones que se usan cada día en producción.',
+        en: 'Full Stack Developer (React · FastAPI · Spring Boot) and Electricity Market Operator in Seville. I build web apps and automation tools used every day in production.',
       },
       summary: {
-        es: 'Trabajo día a día entre el desarrollo full stack en producción (APIs RESTful, SSE/WebSockets, MongoDB, Docker, GitHub Actions) y la operativa real del mercado eléctrico europeo. Entender el negocio desde dentro me permite diseñar arquitecturas limpias, automatizar procesos críticos y resolver incidencias antes de que escalen.',
-        en: 'I work daily at the intersection of production full-stack engineering (REST APIs, SSE/WebSockets, MongoDB, Docker, GitHub Actions) and live European electricity market operations. Experiencing the business first-hand lets me architect cleaner software, automate critical workflows, and prevent incidents before they escalate.',
+        es: 'Trabajo entre el desarrollo full stack (React, FastAPI, Spring Boot, MongoDB, Docker y GitHub Actions) y la operativa diaria del mercado eléctrico. Conocer el negocio por dentro me ayuda a diseñar herramientas útiles, automatizar tareas repetitivas y anticiparme a los fallos antes de que afecten al día a día.',
+        en: 'My work sits between full-stack development (React, FastAPI, Spring Boot, MongoDB, Docker, and GitHub Actions) and daily electricity market operations. Knowing the business from the inside helps me build practical tools, automate repetitive work, and spot issues before they disrupt operations.',
       },
     },
     markets: {
       headline: {
-        es: 'Operativa de mercado eléctrico reforzada con ingeniería de datos y automatización.',
-        en: 'Electricity market operations powered by data engineering and automation.',
+        es: 'Operativa de mercado eléctrico apoyada en datos y código.',
+        en: 'Electricity market operations backed by data and code.',
       },
       subheadline: {
-        es: 'Seguimiento diario de mercado diario (MD), subastas intradiarias y continuo (XBID), desarrollando en paralelo las herramientas en Python, Pandas y React que aceleran cada decisión.',
-        en: 'Daily operation across day-ahead (DA), intraday auctions, and continuous (XBID) power markets — while building the Python, Pandas, and React tools behind every decision.',
+        es: 'Operativa diaria en los mercados del OMIE Spot y seguimiento de flujos en tiempo real, creando a la vez las herramientas en Python, Pandas y React que agilizan cada sesión.',
+        en: 'Daily operations across OMIE Spot electricity markets and real-time data flows — while building the Python, Pandas, and React tools behind each session.',
       },
       summary: {
-        es: 'Mi doble perfil operativo y técnico me permite seguir el ritmo del mercado eléctrico en tiempo real, consolidar múltiples fuentes de datos con Pandas, eliminar tareas manuales dentro de ventanas operativas ajustadas y mantener los paneles y APIs que sostienen la operativa diaria.',
-        en: 'Combining live market operations with software engineering allows me to monitor real-time power flows, consolidate multi-source datasets with Pandas, eliminate manual bottlenecks inside tight operational windows, and maintain the dashboards and APIs supporting daily trading.',
+        es: 'Combinar la mesa de operación con la programación me permite consolidar grandes volúmenes de datos con Pandas, quitar trabajo manual en ventanas muy ajustadas y mantener los paneles y APIs con los que se toman decisiones cada día.',
+        en: 'Combining market operations with software engineering lets me consolidate large datasets with Pandas, cut out manual steps inside tight operational windows, and maintain the dashboards and APIs people rely on every day.',
       },
     },
   } satisfies Record<
@@ -108,7 +116,7 @@ export const PROFILE = {
       value: '3 mo',
       display: { es: '3 meses', en: '3 mo' },
       label: { es: 'Prácticas → indefinido', en: 'Intern → full-time' },
-      detail: { es: 'Promoción por desempeño', en: 'Performance promotion' },
+      detail: { es: 'Paso a fijo por desempeño', en: 'Promoted to permanent' },
     },
     {
       value: '8.94',
@@ -117,16 +125,10 @@ export const PROFILE = {
       detail: { es: 'IES Camas (2024–2026)', en: 'IES Camas (2024–2026)' },
     },
     {
-      value: '100%',
-      display: { es: '100%', en: '100%' },
-      label: { es: 'Cobertura de tests', en: 'Test coverage' },
-      detail: { es: 'BotCoin (Pytest & Vitest)', en: 'BotCoin (Pytest & Vitest)' },
-    },
-    {
-      value: '4+',
-      display: { es: '4', en: '4' },
-      label: { es: 'Mercados operados', en: 'Markets operated' },
-      detail: { es: 'MD · ID1–ID3 · XBID', en: 'DA · ID1–ID3 · XBID' },
+      value: 'OMIE',
+      display: { es: 'OMIE', en: 'OMIE' },
+      label: { es: 'Mercados spot', en: 'Spot markets' },
+      detail: { es: 'Operativa en tiempo real', en: 'Real-time operations' },
     },
   ],
 };
@@ -135,59 +137,63 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'nova-energia',
     company: 'Nova Energia Trading SL',
+    logoPath: 'images/companies/nova-energia-trading.png',
+    linkedinUrl: 'https://www.linkedin.com/company/nova-energ%C3%ADa-trading-sl/home/',
     role: {
       es: 'Desarrollador Web Full Stack y Operador de Mercado Eléctrico',
       en: 'Full Stack Web Developer & Electricity Market Operator',
     },
     location: { es: 'Sevilla, España', en: 'Seville, Spain' },
     period: { es: 'Sep 2026 — Actualidad', en: 'Sep 2026 — Present' },
-    badge: { es: 'Contrato indefinido', en: 'Permanent role' },
+    badge: { es: 'Contrato indefinido', en: 'Permanent' },
     note: {
-      es: 'Continuidad en el mismo producto tras la subrogación desde Ingebau Soluciones de Ingeniería SL.',
-      en: 'Seamless continuation on the same core product following corporate subrogation from Ingebau Soluciones de Ingeniería SL.',
+      es: 'Continuidad en el mismo proyecto tras la subrogación desde Ingebau Soluciones de Medida SL.',
+      en: 'Continued on the same project following subrogation from Ingebau Soluciones de Medida SL.',
     },
     highlights: {
       es: [
-        'Desarrollo de extremo a extremo de la plataforma de trading energético: visualización y comparación de mercados, gestión de órdenes y seguimiento de posición y beneficio en tiempo real.',
-        'Seguimiento diario del mercado diario (MD), las tres subastas intradiarias (ID1–ID3) y el mercado continuo (XBID), dando soporte directo a la toma de decisiones de compra-venta.',
-        'Automatización con Python y Pandas para consolidar grandes volúmenes de datos de múltiples fuentes, eliminando procesos manuales en ventanas operativas críticas.',
-        'Integración de APIs RESTful del mercado eléctrico y optimización de la persistencia en MongoDB para histórico de mercado y registro de órdenes.',
-        'Despliegue en contenedores Docker con pipelines de CI/CD en GitHub Actions y resolución de incidencias en producción con usuarios activos.',
+        'Desarrollo completo de una plataforma de trading energético: visualización y comparación de datos de mercado, gestión de órdenes y seguimiento de posición y beneficio en tiempo real mediante SSE (Server-Sent Events).',
+        'Operativa diaria en los mercados del OMIE Spot, con seguimiento de los flujos de datos asociados y apoyo directo a las decisiones de compra-venta.',
+        'Scripts en Python con Pandas para consolidar y procesar grandes volúmenes de datos de varias fuentes, eliminando tareas manuales en ventanas operativas en tiempo real.',
+        'Integración de APIs RESTful del mercado eléctrico, concurrencia/multihilo en backend, persistencia en MongoDB para histórico y órdenes, y caché en Redis para acelerar la carga y los procesos asíncronos.',
+        'Despliegues en Docker sobre Linux con proxy inverso Nginx, certificados TLS (Let’s Encrypt), monitorización con Dozzle, pipelines en GitHub Actions y pruebas con Pytest, JUnit, Vitest y Bruno.',
       ],
       en: [
-        'End-to-end development of an energy trading platform: market visualization and comparison, order management, and real-time position and P&L tracking.',
-        'Daily monitoring of the day-ahead market (DA), three intraday auctions (ID1–ID3), and continuous intraday market (XBID), supporting live buy/sell decisions.',
-        'Built Python and Pandas pipelines to consolidate high-volume multi-source market data, removing manual work inside real-time operational windows.',
-        'Integrated external electricity market REST APIs and optimized MongoDB persistence schemas for historical records and order lifecycles.',
-        'Operated Dockerized deployments with GitHub Actions CI/CD pipelines and handled production incident triage for active trading users.',
+        'End-to-end development of an energy trading platform: market data views and comparisons, order management, and real-time position and P&L tracking via SSE (Server-Sent Events).',
+        'Daily operations across OMIE Spot electricity markets, monitoring live data flows and supporting buy and sell decisions.',
+        'Python and Pandas scripts to consolidate and process high-volume data from multiple sources, eliminating manual work inside real-time operational windows.',
+        'Integration of electricity market REST APIs, backend concurrency & multithreading, MongoDB persistence for historical and order records, and Redis caching to speed up resource loads and async jobs.',
+        'Docker deployments on Linux with Nginx reverse proxy, Let’s Encrypt TLS, Dozzle log monitoring, GitHub Actions CI/CD, and testing with Pytest, JUnit, Vitest, and Bruno.',
       ],
     },
     stack: ['React', 'FastAPI', 'Spring Boot', 'Pandas', 'MongoDB', 'Redis', 'Docker', 'SSE'],
   },
   {
     id: 'ingebau',
-    company: 'Ingebau Soluciones de Ingeniería SL',
+    company: 'Ingebau Soluciones de Medida SL',
+    logoPath: 'images/companies/ingebau.png',
+    linkedinUrl: 'https://www.linkedin.com/company/ingebau/home/',
     role: {
-      es: 'Desarrollador Web Full Stack y Operador de Mercado Eléctrico',
-      en: 'Full Stack Web Developer & Electricity Market Operator',
+      es: 'Desarrollador Web Full Stack',
+      en: 'Full Stack Web Developer',
     },
     location: { es: 'Sevilla, España', en: 'Seville, Spain' },
     period: { es: 'Mar 2026 — Ago 2026', en: 'Mar 2026 — Aug 2026' },
-    badge: { es: 'Prácticas → Fijo (3 meses)', en: 'Intern → Full-time (3 mo)' },
+    badge: { es: 'Prácticas → Indefinido (3 meses)', en: 'Intern → Permanent (3 mo)' },
     note: {
-      es: 'Incorporación como alumno en prácticas del ciclo superior DAW y paso a contrato indefinido a tiempo completo tras tres meses por desempeño destacado.',
-      en: 'Joined as a DAW vocational intern and promoted to a permanent full-time contract after three months based on standout performance.',
+      es: 'Entré como alumno en prácticas del ciclo superior DAW y a los tres meses pasé a contrato indefinido a tiempo completo.',
+      en: 'Started as a DAW intern and moved to a permanent full-time contract after three months.',
     },
     highlights: {
       es: [
-        'Construcción y evolución de interfaces React y servicios backend orientados a la operativa diaria del mercado eléctrico.',
-        'Validación de datos horarios, análisis de precios ponderados y soporte directo ante incidencias en entornos productivos.',
-        'Estandarización de flujos Git/GitHub, calidad de código y despliegues automatizados con Docker.',
+        'Desarrollo y mantenimiento de interfaces en React y servicios backend en Python (FastAPI).',
+        'Integración de APIs REST, diseño de colecciones en MongoDB y resolución de incidencias en producción.',
+        'Organización del trabajo con Git/GitHub y automatización de despliegues en Docker.',
       ],
       en: [
-        'Built and iterated on React dashboards and backend services powering daily electricity market operations.',
-        'Validated hourly market datasets, weighted pricing analytics, and live production issue resolution.',
-        'Standardized Git/GitHub workflows, automated quality checks, and Dockerized deployments.',
+        'Built and maintained React interfaces and Python (FastAPI) backend services.',
+        'Integrated REST APIs, modeled MongoDB collections, and resolved production issues.',
+        'Kept Git/GitHub workflows tidy and automated deployments with Docker.',
       ],
     },
     stack: ['JavaScript', 'React', 'Python', 'FastAPI', 'MongoDB', 'Git', 'GitHub Actions'],
@@ -195,17 +201,6 @@ export const EXPERIENCE: ExperienceItem[] = [
 ];
 
 export const EDUCATION: EducationItem[] = [
-  {
-    id: 'ai-big-data',
-    institution: 'IES Zaidín Vergeles',
-    degree: {
-      es: 'Curso de Especialización en Inteligencia Artificial y Big Data',
-      en: 'Specialization Course in Artificial Intelligence & Big Data',
-    },
-    period: { es: '2026 — 2027', en: '2026 — 2027' },
-    modality: { es: 'Modalidad a distancia', en: 'Remote / Distance learning' },
-    status: 'in-progress',
-  },
   {
     id: 'daw',
     institution: 'IES Camas',
@@ -216,85 +211,6 @@ export const EDUCATION: EducationItem[] = [
     period: { es: '2024 — 2026', en: '2024 — 2026' },
     grade: { es: 'Nota media: 8,94 / 10', en: 'GPA: 8.94 / 10' },
     status: 'completed',
-  },
-];
-
-export const SKILL_GROUPS: SkillGroup[] = [
-  {
-    id: 'frontend',
-    label: { es: 'Frontend & Tiempo Real', en: 'Frontend & Real-Time UI' },
-    summary: {
-      es: 'Interfaces rápidas, accesibles y preparadas para flujos de datos en vivo.',
-      en: 'Fast, accessible interfaces built for live streaming data.',
-    },
-    items: [
-      'React 19',
-      'TypeScript',
-      'JavaScript (ES6+)',
-      'Vite',
-      'Tailwind CSS v4',
-      'Zustand',
-      'TanStack Query',
-      'WebSockets / SSE',
-      'ApexCharts & Plotly',
-      'HTML5 / CSS3',
-    ],
-  },
-  {
-    id: 'backend',
-    label: { es: 'Backend & Datos', en: 'Backend & Data Engineering' },
-    summary: {
-      es: 'APIs tipadas, procesamiento vectorizado y persistencia transaccional.',
-      en: 'Typed APIs, vectorized data pipelines, and transactional storage.',
-    },
-    items: [
-      'Python',
-      'FastAPI',
-      'Pandas',
-      'Java',
-      'Spring Boot',
-      'Pydantic v2',
-      'RESTful APIs',
-      'MongoDB (Replica Set)',
-      'Redis',
-      'MySQL / PostgreSQL',
-    ],
-  },
-  {
-    id: 'devops',
-    label: { es: 'DevOps, Calidad & Cloud', en: 'DevOps, Quality & Cloud' },
-    summary: {
-      es: 'Automatización de despliegues, cobertura estricta y operación en Linux ARM64.',
-      en: 'Automated delivery, strict test coverage, and ARM64 Linux operations.',
-    },
-    items: [
-      'Docker & Compose',
-      'GitHub Actions (CI/CD)',
-      'Oracle Cloud (ARM64)',
-      'Nginx & Proxy Manager',
-      'Git & GitHub',
-      'Pytest & Vitest',
-      'Playwright E2E',
-      'Ruff / Pyrefly / ESLint',
-    ],
-  },
-  {
-    id: 'domain',
-    label: { es: 'Dominio & Aptitudes', en: 'Domain & Soft Skills' },
-    summary: {
-      es: 'Especialización operativa en mercados energéticos y respuesta a incidentes.',
-      en: 'Operational depth in energy markets and production incident response.',
-    },
-    items: [
-      'Mercado diario (MD)',
-      'Subastas intradiarias (ID1–ID3)',
-      'Mercado continuo (XBID)',
-      'Trading Spot & Ed25519',
-      'Resolución de incidencias',
-      'Aprendizaje autónomo',
-      'Trabajo en equipo',
-      'Orientación al dato',
-    ],
   },
 ];
 
@@ -309,8 +225,8 @@ export const SPOKEN_LANGUAGES = [
     code: 'EN',
     name: { es: 'Inglés', en: 'English' },
     level: {
-      es: 'B1 · Preparando certificación B2',
-      en: 'B1 · Preparing B2 certification',
+      es: 'B1 · Preparando B2',
+      en: 'B1 · Working toward B2',
     },
     progress: 65,
   },

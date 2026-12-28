@@ -1,4 +1,5 @@
 import type { Language } from '@/context/LanguageContext';
+import type { LocalizedText } from '@/data/profile';
 
 export const UI_COPY = {
   skipToContent: { es: 'Saltar al contenido principal', en: 'Skip to main content' },
@@ -11,161 +12,140 @@ export const UI_COPY = {
     downloadCv: { es: 'CV PDF', en: 'CV PDF' },
   },
   hero: {
-    status: {
-      es: 'Sevilla, ES · En producción',
-      en: 'Seville, ES · In production',
-    },
     lensLabel: {
-      es: 'Enfoque del perfil',
-      en: 'Profile lens',
+      es: 'Ver enfoque',
+      en: 'Focus',
     },
-    lensFullstack: { es: 'Ingeniería Full Stack', en: 'Full Stack Engineer' },
+    lensFullstack: { es: 'Full Stack', en: 'Full Stack' },
     lensMarkets: { es: 'Mercado Eléctrico', en: 'Energy Markets' },
     ctaProjects: { es: 'Ver proyectos', en: 'View projects' },
-    ctaCv: { es: 'Descargar CV', en: 'Download CV' },
+    ctaCv: { es: 'Ver CV (PDF)', en: 'View CV (PDF)' },
     ctaContact: { es: 'Contactar', en: 'Get in touch' },
-    telemetryTitle: {
-      es: 'Telemetría operativa (demo visual)',
-      en: 'Operational telemetry (UI demo)',
+    cardRole: {
+      es: 'Full Stack · Mercado Eléctrico',
+      en: 'Full Stack · Power Markets',
     },
-    telemetrySub: {
-      es: 'Señal ilustrativa · Flujo intradiario',
-      en: 'Illustrative signal · Intraday flow',
+    cardBadge: {
+      es: 'Abierto a hablar',
+      en: 'Open to chat',
     },
-    telemetryStat1: { es: 'Streams activos', en: 'Active streams' },
-    telemetryStat2: { es: 'Calidad CI', en: 'CI quality' },
-    telemetryStat3: { es: 'Despliegue', en: 'Deployment' },
   },
   about: {
     eyebrow: { es: '01 / Perfil', en: '01 / About' },
     title: {
-      es: 'Código limpio con contexto real de negocio',
-      en: 'Clean engineering grounded in real business operations',
+      es: 'Código claro pensado para el día a día real',
+      en: 'Straightforward code built for real daily work',
     },
-    principlesTitle: { es: 'Cómo trabajo', en: 'How I work' },
+    principlesTitle: { es: 'Mi forma de trabajar', en: 'How I work' },
     principles: {
       es: [
         {
-          title: 'Calidad verificable',
-          desc: 'Linting estricto, tipado, formateo y tests automatizados antes de cada despliegue.',
+          title: 'Calidad antes de subir',
+          desc: 'Linting, formateo y pruebas automatizadas en cada cambio para desplegar con tranquilidad.',
         },
         {
-          title: 'Diseño orientado a operación',
-          desc: 'Interfaces que aguantan sesiones largas en tiempo real sin ruido ni latencia visual.',
+          title: 'Pensado para operar',
+          desc: 'Pantallas limpias y rápidas que resultan cómodas durante toda la jornada.',
         },
         {
-          title: 'Automatización de extremo a extremo',
-          desc: 'Si una tarea se repite en Docker, datos o mercado, la convierto en un pipeline fiable.',
+          title: 'Automatizar lo repetitivo',
+          desc: 'Si un proceso en datos, Docker o mercado se repite cada día, lo paso a código.',
         },
       ],
       en: [
         {
-          title: 'Verifiable quality',
-          desc: 'Strict linting, static typing, formatting, and automated tests before every release.',
+          title: 'Checks before every release',
+          desc: 'Linting, formatting, and automated tests on every change so deploys stay boring.',
         },
         {
-          title: 'Operations-first UX',
-          desc: 'Interfaces built for long real-time sessions without visual noise or wasted clicks.',
+          title: 'Built for daily use',
+          desc: 'Clean, responsive interfaces that stay easy to read through a full workday.',
         },
         {
-          title: 'End-to-end automation',
-          desc: 'If a task repeats across Docker, data, or markets, I turn it into a reliable pipeline.',
+          title: 'Automate the repetitive stuff',
+          desc: 'If a task in data, Docker, or market ops repeats every day, I script or automate it.',
         },
       ],
     },
     languagesLabel: { es: 'Idiomas', en: 'Languages' },
-    portraitCaption: {
-      es: 'Full Stack & Mercado Eléctrico · Sevilla',
-      en: 'Full Stack & Power Markets · Seville',
-    },
   },
   experience: {
     eyebrow: { es: '02 / Trayectoria', en: '02 / Experience' },
     title: {
       es: 'Experiencia profesional',
-      en: 'Professional experience',
+      en: 'Experience',
     },
     subtitle: {
-      es: 'Evolución rápida desde prácticas de DAW hasta contrato indefinido operando y desarrollando un producto crítico.',
-      en: 'Fast progression from DAW internship to a permanent role building and operating a mission-critical platform.',
+      es: 'Empecé en prácticas durante DAW y a los tres meses pasé a contrato indefinido desarrollando y operando la plataforma principal.',
+      en: 'Started as a DAW intern and moved to a permanent role after three months building and operating the core platform.',
     },
   },
   projects: {
-    eyebrow: { es: '03 / Casos seleccionados', en: '03 / Selected Work' },
+    eyebrow: { es: '03 / Proyectos', en: '03 / Selected work' },
     title: {
       es: 'Proyectos destacados',
       en: 'Featured projects',
     },
     subtitle: {
-      es: 'Desde plataformas de trading en tiempo real hasta automatización serverless en la nube. Pulsa cualquier tarjeta para ver su arquitectura.',
-      en: 'From real-time trading platforms to serverless cloud automation. Select any project to inspect its architecture and trade-offs.',
-    },
-    filters: {
-      all: { es: 'Todos', en: 'All' },
-      fullstack: { es: 'Full Stack', en: 'Full Stack' },
-      markets: { es: 'Mercados & Trading', en: 'Markets & Trading' },
-      devops: { es: 'DevOps & Cloud', en: 'DevOps & Cloud' },
+      es: 'Una selección de mi trabajo en producción y proyectos públicos en GitHub. Pulsa cualquiera para ver cómo está montado por dentro.',
+      en: 'A selection of my production work and public GitHub projects. Open any card to look under the hood.',
     },
     visibility: {
-      production: { es: 'Producción · Confidencial', en: 'Production · Confidential' },
+      production: { es: 'Producción · Confidencial', en: 'Production · Private' },
       private: { es: 'Repo privado', en: 'Private repo' },
       'open-source': { es: 'Open source', en: 'Open source' },
     },
-    inspect: { es: 'Ver arquitectura', en: 'Inspect case study' },
-    source: { es: 'Código fuente', en: 'Source code' },
+    inspect: { es: 'Ver detalles', en: 'View details' },
+    source: { es: 'Ver en GitHub', en: 'View on GitHub' },
     modal: {
-      overview: { es: 'Visión general', en: 'Overview' },
-      highlights: { es: 'Qué se construyó', en: 'Key highlights' },
+      purpose: { es: 'Por qué se hizo y qué resuelve', en: 'Why it was built & problem solved' },
+      overview: { es: 'Resumen', en: 'Overview' },
+      highlights: { es: 'Qué incluye', en: 'What it includes' },
       architecture: { es: 'Arquitectura', en: 'Architecture' },
-      challenges: { es: 'Reto técnico', en: 'Key engineering challenge' },
-      stack: { es: 'Stack tecnológico', en: 'Tech stack' },
+      challenges: { es: 'Principal reto', en: 'Main challenge' },
+      stack: { es: 'Tecnologías', en: 'Tech stack' },
       privateNote: {
-        es: 'El código fuente no es público por tratarse de un repositorio privado o confidencial.',
-        en: 'Source code is not publicly available due to private or confidential ownership.',
+        es: 'El código fuente de este proyecto es privado por confidencialidad.',
+        en: 'Source code for this project is private for confidentiality reasons.',
       },
       close: { es: 'Cerrar', en: 'Close' },
     },
   },
   skills: {
-    eyebrow: { es: '04 / Capacidades', en: '04 / Capabilities' },
-    title: { es: 'Stack técnico y formación', en: 'Technical stack & education' },
-    educationTitle: { es: 'Formación académica', en: 'Education' },
+    eyebrow: { es: '04 / Stack y formación', en: '04 / Stack & education' },
+    title: { es: 'Tecnologías y formación', en: 'Skills & education' },
+    educationTitle: { es: 'Formación', en: 'Education' },
     inProgress: { es: 'En curso', en: 'In progress' },
     completed: { es: 'Completado', en: 'Completed' },
   },
   contact: {
     eyebrow: { es: '05 / Contacto', en: '05 / Contact' },
     title: {
-      es: '¿Hablamos de tu próximo proyecto o equipo?',
-      en: "Let's talk about your next project or team.",
+      es: '¿Hablamos?',
+      en: "Let's talk.",
     },
     subtitle: {
-      es: 'Abierto a conectar con otros ingenieros, equipos de producto y oportunidades interesantes en desarrollo full stack, datos en tiempo real o mercados energéticos.',
-      en: 'Always glad to connect with engineers, product teams, and compelling opportunities across full-stack engineering, real-time data, or energy markets.',
+      es: 'Si quieres comentar un proyecto, una colaboración o simplemente conectar, escríbeme por el canal que te sea más cómodo.',
+      en: 'If you want to talk about a project, a role, or simply connect, reach out wherever is easiest for you.',
     },
     copyEmail: { es: 'Copiar email', en: 'Copy email' },
-    copied: { es: '¡Email copiado!', en: 'Email copied!' },
-    sendEmail: { es: 'Escribir correo', en: 'Send email' },
-    linkedin: { es: 'Conectar en LinkedIn', en: 'Connect on LinkedIn' },
-    github: { es: 'Explorar GitHub', en: 'Explore GitHub' },
-    cvBoxTitle: { es: 'Currículums en PDF', en: 'Downloadable PDF CVs' },
+    copied: { es: 'Email copiado', en: 'Email copied' },
+    sendEmail: { es: 'Enviar correo', en: 'Email me' },
+    callPhone: { es: 'Llamar', en: 'Call' },
+    whatsapp: { es: 'WhatsApp', en: 'WhatsApp' },
+    linkedin: { es: 'LinkedIn', en: 'LinkedIn' },
+    github: { es: 'GitHub', en: 'GitHub' },
+    cvBoxTitle: { es: 'Currículums en PDF', en: 'PDF Resumes' },
     cvBoxSub: {
-      es: 'Dos versiones enfocadas según el perfil (disponibles en español).',
-      en: 'Two tailored PDF editions depending on role focus (currently in Spanish).',
+      es: 'Se abren en una pestaña nueva en el idioma activo, listos para leer o descargar.',
+      en: 'Open directly in a new tab in your active language, ready to read or download.',
     },
-  },
-  cvModal: {
-    title: { es: 'Descargar currículum', en: 'Download resume' },
-    subtitle: {
-      es: 'Elige la versión que mejor se adapte al rol que estás evaluando.',
-      en: 'Choose the edition best tailored to the role you are reviewing.',
-    },
-    downloadBtn: { es: 'Descargar PDF', en: 'Download PDF' },
+    openBtn: { es: 'Abrir', en: 'Open' },
   },
   footer: {
     builtWith: {
-      es: 'React 19 · TypeScript · Tailwind v4 · Framer Motion · Docker ARM64',
-      en: 'React 19 · TypeScript · Tailwind v4 · Framer Motion · Docker ARM64',
+      es: 'Hecho con React 19, TypeScript, Tailwind CSS y Docker',
+      en: 'Built with React 19, TypeScript, Tailwind CSS & Docker',
     },
     rights: {
       es: 'Sergio Campos Delgado · Sevilla',
@@ -174,6 +154,6 @@ export const UI_COPY = {
   },
 };
 
-export function t(entry: { es: string; en: string }, lang: Language): string {
+export function t(entry: LocalizedText, lang: Language): string {
   return entry[lang];
 }
