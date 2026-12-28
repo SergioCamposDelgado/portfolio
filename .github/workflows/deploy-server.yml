@@ -92,7 +92,7 @@ jobs:
             fi
 
             cd "$DEPLOY_PATH"
-            # Dedicated project name (-p) ensures other stacks (npm, dozzle, botcoin) are never touched
+            # Dedicated project name (-p) ensures sibling stacks on the host are never touched
             docker compose -p portfolio pull web
             docker compose -p portfolio up -d --no-deps web
             docker image prune -f

@@ -1,9 +1,6 @@
 # Self-Hosting on Oracle Cloud ARM64 + Nginx Proxy Manager
 
-This repository ships **two** automated deployment targets out of the box:
-
-1. **GitHub Pages (zero-config, live immediately):** `.github/workflows/deploy-pages.yml`
-2. **Oracle Cloud ARM64 Docker Server (`servicios_net` + NPM):** `.github/workflows/deploy-server.yml`
+This repository ships **automated server deployment** for Oracle Cloud ARM64 (`servicios_net` + NPM) via `.github/workflows/deploy-server.yml`, plus an optional manual GitHub Pages workflow (`.github/workflows/deploy-pages.yml`).
 
 ---
 
@@ -11,7 +8,7 @@ This repository ships **two** automated deployment targets out of the box:
 
 ### 1. Create the isolated stack directory
 
-Never use `-p servicios` or `--remove-orphans` so existing services (`npm`, `dozzle`, `botcoin`, `pufferpanel`) are never touched.
+Never use `-p servicios` or `--remove-orphans` so existing sibling services (`npm`, `dozzle`, etc.) are never touched.
 
 ```bash
 mkdir -p /home/ubuntu/servicios/services/portfolio
@@ -27,7 +24,7 @@ docker compose -p portfolio up -d
 
 ### 2. Add a Proxy Host in Nginx Proxy Manager (`npm`)
 
-- **Domain Names:** e.g. `portfolio.grecoxyt.dpdns.org` (or your custom domain)
+- **Domain Names:** e.g. `sergiocampos.es` (or your custom domain)
 - **Scheme:** `http`
 - **Forward Hostname / IP:** `portfolio-web`
 - **Forward Port:** `80`
