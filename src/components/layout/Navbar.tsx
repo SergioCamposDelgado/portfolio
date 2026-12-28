@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { FileDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { ExternalLink, Menu, Moon, Sun, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import { PROFILE } from '@/data/profile';
 import { UI_COPY, t } from '@/data/translations';
+import { assetUrl } from '@/utils/assetUrl';
+import { scrollToSection } from '@/utils/scrollToSection';
 
 interface NavbarProps {
-  onOpenCvModal: () => void;
+  cvHref: string;
 }
 
 const NAV_ITEMS = [
@@ -19,7 +21,7 @@ const NAV_ITEMS = [
   { id: 'contact', labelKey: 'contact' as const },
 ];
 
-export function Navbar({ onOpenCvModal }: NavbarProps) {
+export function Navbar({ cvHref }: NavbarProps) {
   const { lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,40 +48,51 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
+      className={`sticky top-0 z-40 border-b border-line-strong bg-chrome/95 backdrop-blur-md transition-shadow duration-200 ${
         scrolled
-          ? 'border-line bg-bg/85 backdrop-blur-md'
-          : 'border-transparent bg-bg/60 backdrop-blur-sm'
+          ? 'shadow-[0_6px_24px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.55)]'
+          : 'shadow-[0_2px_10px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.35)]'
       }`}
     >
-      <motion.div style={{ scaleX }} className="h-[2px] origin-left bg-accent" aria-hidden="true" />
+      <div className="h-[3px] w-full bg-black/10 dark:bg-white/10" aria-hidden="true">
+        <motion.div
+          style={{ scaleX }}
+          className="h-full origin-left bg-emerald-600 shadow-[0_0_8px_rgba(5,150,105,0.45)] dark:bg-accent dark:shadow-[0_0_10px_rgba(16,245,160,0.45)]"
+        />
+      </div>
 
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#top"
-          className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          onClick={(e) => scrollToSection(e, 'top')}
+          className="group flex shrink-0 items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/40 bg-elevated font-mono text-xs font-semibold text-accent transition-transform group-hover:scale-105">
-            {PROFILE.initials}
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-subtle ring-1 ring-accent/45 transition-transform group-hover:scale-105">
+            <img
+              src={assetUrl(PROFILE.portraitPath)}
+              alt={PROFILE.fullName}
+              className="h-full w-full object-cover object-top"
+            />
           </span>
-          <span className="hidden font-display text-sm font-semibold tracking-tight text-ink sm:inline">
-            {PROFILE.shortName}
+          <span className="hidden font-display text-sm font-semibold tracking-tight whitespace-nowrap text-ink sm:inline">
+            {PROFILE.fullName}
           </span>
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-0.5 lg:flex lg:gap-1" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-subtle hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              onClick={(e) => scrollToSection(e, item.id)}
+              className="rounded-lg px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:bg-elevated/80 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent xl:px-3"
             >
               {t(UI_COPY.nav[item.labelKey], lang)}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <div
             className="inline-flex items-center rounded-lg border border-line bg-elevated p-0.5 font-mono text-xs"
             role="group"
@@ -119,21 +132,22 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenCvModal}
-            className="hidden cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong bg-elevated px-3 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent sm:inline-flex focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          <a
+            href={cvHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden shrink-0 items-center gap-1.5 rounded-lg border border-line-strong bg-elevated px-3 py-2 font-mono text-xs font-medium whitespace-nowrap text-ink transition-colors hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:inline-flex"
           >
-            <FileDown className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5" />
             <span>{t(UI_COPY.nav.downloadCv, lang)}</span>
-          </button>
+          </a>
 
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-elevated text-ink md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-elevated text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:hidden"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -150,7 +164,7 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setMenuOpen(false)}
-                className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs md:hidden"
+                className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden"
                 aria-hidden="true"
               />,
               document.body,
@@ -161,30 +175,32 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
               aria-label="Mobile navigation"
-              className="absolute inset-x-0 top-full z-40 border-b border-line bg-elevated px-4 py-4 shadow-xl md:hidden"
+              className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-b border-line bg-elevated px-4 py-4 shadow-xl lg:hidden"
             >
               <div className="flex flex-col gap-1">
                 {NAV_ITEMS.map((item) => (
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={(e) => {
+                      scrollToSection(e, item.id);
+                      setMenuOpen(false);
+                    }}
                     className="rounded-lg px-3 py-2.5 text-base font-medium text-ink transition-colors hover:bg-subtle"
                   >
                     {t(UI_COPY.nav[item.labelKey], lang)}
                   </a>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    onOpenCvModal();
-                  }}
-                  className="mt-2 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink"
+                <a
+                  href={cvHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink"
                 >
-                  <FileDown className="h-4 w-4" />
+                  <ExternalLink className="h-4 w-4" />
                   <span>{t(UI_COPY.hero.ctaCv, lang)}</span>
-                </button>
+                </a>
               </div>
             </motion.nav>
           </>

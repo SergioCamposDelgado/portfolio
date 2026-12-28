@@ -1,58 +1,42 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownRight, FileDown, Github, Linkedin, Mail } from 'lucide-react';
-import { TelemetryWidget } from '@/components/sections/TelemetryWidget';
+import { ArrowDownRight, ExternalLink, MapPin } from 'lucide-react';
+import { SocialIconButtons } from '@/components/common/SocialIconButtons';
+import { TechCarousel } from '@/components/sections/TechCarousel';
 import { useLanguage } from '@/context/LanguageContext';
 import { PROFILE, type ProfileLens } from '@/data/profile';
 import { UI_COPY, t } from '@/data/translations';
-import { useLiveClock } from '@/hooks/useLiveClock';
+import { assetUrl } from '@/utils/assetUrl';
+import { scrollToSection } from '@/utils/scrollToSection';
 
 interface HeroProps {
   lens: ProfileLens;
   onLensChange: (lens: ProfileLens) => void;
-  onOpenCvModal: () => void;
+  cvHref: string;
 }
 
-export function Hero({ lens, onLensChange, onOpenCvModal }: HeroProps) {
+export function Hero({ lens, onLensChange, cvHref }: HeroProps) {
   const { lang } = useLanguage();
-  const sevilleTime = useLiveClock();
   const lensCopy = PROFILE.lenses[lens];
 
   return (
     <section
       id="top"
-      className="bg-signal-grid relative overflow-hidden border-b border-line pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28"
+      className="bg-signal-grid relative overflow-hidden border-b border-line pt-12 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        <div className="lg:col-span-7">
-          {/* Status bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="mb-6 flex flex-wrap items-center gap-3"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-elevated/90 px-3.5 py-1.5 font-mono text-xs text-ink">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              {t(UI_COPY.hero.status, lang)}
-            </span>
-            <span className="font-mono text-xs text-muted tabular-nums">CET {sevilleTime}</span>
-          </motion.div>
-
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.12fr_0.96fr] lg:gap-12 lg:px-8">
+        <div className="min-w-0">
           {/* Identity line */}
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.05 }}
-            className="mb-3 font-mono text-xs font-medium tracking-[0.16em] text-muted uppercase sm:text-sm"
+            transition={{ duration: 0.45 }}
+            className="mb-3 font-mono text-xs font-medium tracking-[0.16em] text-accent uppercase sm:text-sm"
           >
             {PROFILE.fullName}
           </motion.p>
 
-          {/* Dual-profile interactive headline */}
-          <div className="min-h-[120px] sm:min-h-[155px] lg:min-h-[180px]">
+          {/* Dual-profile interactive headline — fixed height keeps Hero steady across ES/EN */}
+          <div className="min-h-[260px] sm:min-h-[280px] lg:min-h-[320px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${lens}-${lang}`}
@@ -88,8 +72,8 @@ export function Hero({ lens, onLensChange, onOpenCvModal }: HeroProps) {
             >
               {(
                 [
-                  { id: 'fullstack' as const, label: UI_COPY.hero.lensFullstack },
-                  { id: 'markets' as const, label: UI_COPY.hero.lensMarkets },
+                  { id: 'fullstack', label: UI_COPY.hero.lensFullstack },
+                  { id: 'markets', label: UI_COPY.hero.lensMarkets },
                 ] as const
               ).map((option) => {
                 const active = lens === option.id;
@@ -126,58 +110,76 @@ export function Hero({ lens, onLensChange, onOpenCvModal }: HeroProps) {
           >
             <a
               href="#projects"
+              onClick={(e) => scrollToSection(e, 'projects')}
               className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               <span>{t(UI_COPY.hero.ctaProjects, lang)}</span>
               <ArrowDownRight className="h-4 w-4" />
             </a>
 
-            <button
-              type="button"
-              onClick={onOpenCvModal}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line-strong bg-elevated px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            <a
+              href={cvHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-elevated px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <FileDown className="h-4 w-4" />
+              <ExternalLink className="h-4 w-4" />
               <span>{t(UI_COPY.hero.ctaCv, lang)}</span>
-            </button>
+            </a>
 
-            <div className="flex items-center gap-2 pl-1">
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-elevated text-muted transition-colors hover:border-line-strong hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <Github className="h-4 w-4" />
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-elevated text-muted transition-colors hover:border-line-strong hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                aria-label="Email"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-elevated text-muted transition-colors hover:border-line-strong hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <Mail className="h-4 w-4" />
-              </a>
-            </div>
+            <SocialIconButtons className="sm:pl-1" />
           </motion.div>
         </div>
 
+        {/* Profile Spotlight Card with interactive Tech Carousel */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5"
+          className="min-w-0"
         >
-          <TelemetryWidget />
+          <div className="card-surface relative overflow-hidden rounded-2xl p-4 sm:p-6">
+            <div className="flex items-center gap-3 border-b border-line pb-5 sm:gap-4">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-subtle ring-1 ring-line-strong sm:h-20 sm:w-20">
+                <img
+                  src={assetUrl(PROFILE.portraitPath)}
+                  alt={PROFILE.fullName}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-display text-base leading-tight font-bold tracking-tight text-ink sm:text-xl">
+                  {PROFILE.fullName}
+                </h2>
+                <p className="mt-0.5 text-sm font-medium text-accent">
+                  {t(UI_COPY.hero.cardRole, lang)}
+                </p>
+                <p className="mt-1.5 flex items-center gap-1.5 font-mono text-xs text-muted">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-amber" />
+                  <span>{t(PROFILE.location, lang)}</span>
+                </p>
+              </div>
+            </div>
+
+            {/* Interactive tech icon carousel with hover arrows */}
+            <div className="mt-5">
+              <TechCarousel />
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] text-muted">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />
+                {t(UI_COPY.hero.cardBadge, lang)}
+              </span>
+              <a
+                href="#contact"
+                onClick={(e) => scrollToSection(e, 'contact')}
+                className="font-mono text-xs font-semibold text-accent transition-opacity hover:opacity-80"
+              >
+                {t(UI_COPY.hero.ctaContact, lang)} →
+              </a>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

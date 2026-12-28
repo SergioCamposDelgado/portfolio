@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { CvDownloadModal } from '@/components/common/CvDownloadModal';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { About } from '@/components/sections/About';
@@ -11,13 +10,16 @@ import { Projects } from '@/components/sections/Projects';
 import { Skills } from '@/components/sections/Skills';
 import { LanguageProvider, useLanguage } from '@/context/LanguageContext';
 import { ThemeProvider } from '@/context/ThemeContext';
-import type { ProfileLens } from '@/data/profile';
+import { PROFILE, type ProfileLens } from '@/data/profile';
 import { UI_COPY, t } from '@/data/translations';
+import { assetUrl } from '@/utils/assetUrl';
 
 function PortfolioContent() {
   const { lang } = useLanguage();
   const [lens, setLens] = useState<ProfileLens>('fullstack');
-  const [cvModalOpen, setCvModalOpen] = useState(false);
+
+  const activeCv = PROFILE.cvs.find((cv) => cv.id === lens) ?? PROFILE.cvs[0];
+  const cvHref = assetUrl(activeCv.paths[lang]);
 
   return (
     <div className="min-h-screen bg-bg text-ink">
@@ -28,10 +30,10 @@ function PortfolioContent() {
         {t(UI_COPY.skipToContent, lang)}
       </a>
 
-      <Navbar onOpenCvModal={() => setCvModalOpen(true)} />
+      <Navbar cvHref={cvHref} />
 
       <main id="main-content" className="relative z-0">
-        <Hero lens={lens} onLensChange={setLens} onOpenCvModal={() => setCvModalOpen(true)} />
+        <Hero lens={lens} onLensChange={setLens} cvHref={cvHref} />
         <About lens={lens} />
         <Experience />
         <Projects />
@@ -40,8 +42,6 @@ function PortfolioContent() {
       </main>
 
       <Footer />
-
-      <CvDownloadModal isOpen={cvModalOpen} onClose={() => setCvModalOpen(false)} />
     </div>
   );
 }
