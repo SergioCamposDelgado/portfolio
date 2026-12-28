@@ -1,6 +1,6 @@
 # Self-Hosting on Oracle Cloud ARM64 + Nginx Proxy Manager
 
-This repository ships **automated server deployment** for Oracle Cloud ARM64 (`servicios_net` + NPM) via `.github/workflows/deploy-server.yml`, plus an optional manual GitHub Pages workflow (`.github/workflows/deploy-pages.yml`).
+This repository ships an **automated ARM64 deployment pipeline** modeled after the same server architecture (`servicios_net` + Nginx Proxy Manager) via `.github/workflows/deploy.yml`, plus an optional manual GitHub Pages workflow (`.github/workflows/deploy-pages.yml`).
 
 ---
 
@@ -41,9 +41,9 @@ In **Repository Settings → Secrets and variables → Actions**:
 - `SERVER_USER` — `ubuntu`
 - `SERVER_PORT` — `22` (or custom SSH port)
 - `SERVER_SSH_KEY` — Dedicated CI/CD private SSH key
-
-_(No `GHCR_TOKEN` is required if this repository stays public and the GHCR package visibility is set to public.)_
+- `GHCR_TOKEN` — Optional PAT (`read:packages`) if the GHCR package/repository is private
 
 **Variables (optional):**
 
 - `DEPLOY_PATH` — Defaults to `/home/ubuntu/servicios/services/portfolio`
+- `GHCR_USER` — Defaults to repository owner (`SergioCamposDelgado`)

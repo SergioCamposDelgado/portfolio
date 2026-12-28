@@ -4,6 +4,8 @@ services:
     container_name: portfolio-web
     restart: unless-stopped
     # No host ports exposed: routed securely through Nginx Proxy Manager on `servicios_net`
+    expose:
+      - '80'
     networks:
       - servicios_net
     healthcheck:

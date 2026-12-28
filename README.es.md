@@ -44,7 +44,7 @@ src/
 
 ## Calidad de código y testing
 
-Las validaciones automáticas se ejecutan tanto en local como en GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
+Las validaciones automáticas se ejecutan en local y bloquean el despliegue en GitHub Actions si hay fallos ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):
 
 ```bash
 pnpm install
@@ -60,7 +60,7 @@ La aplicación se empaqueta como contenedor multi-etapa (`node:22-alpine` → `n
 
 1. **Nginx endurecido y caché ([`nginx.conf`](nginx.conf)):** cabeceras de seguridad (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), compresión gzip, caché `immutable` de 1 año en `/assets/`, endpoint `/healthz` y fallback SPA.
 2. **Stack aislado con Docker Compose ([`docker-compose.prod.yml`](docker-compose.prod.yml)):** conectado a la red externa compartida `servicios_net` sin exponer puertos en el host, detrás de **Nginx Proxy Manager** con certificados **Let's Encrypt TLS** automáticos.
-3. **CI/CD automático ([`.github/workflows/deploy-server.yml`](.github/workflows/deploy-server.yml)):** construye y publica la imagen `linux/arm64` en GHCR y despliega por SSH con `--no-deps` sin afectar al resto de contenedores del servidor. Más detalle en [`deploy/NPM_SETUP.md`](deploy/NPM_SETUP.md).
+3. **CI/CD automático ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):** ejecuta primero las puertas de calidad (`ci`), compila y publica la imagen `linux/arm64` en GHCR y despliega por SSH (`GHCR_TOKEN` opcional + `docker compose -p portfolio up -d --no-deps web`) sin afectar al resto de contenedores del servidor. Más detalle en [`deploy/NPM_SETUP.md`](deploy/NPM_SETUP.md).
 
 ---
 
