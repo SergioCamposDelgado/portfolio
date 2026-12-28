@@ -42,6 +42,7 @@ Object.defineProperty(window, 'localStorage', {
 class MockIntersectionObserver implements IntersectionObserver {
   readonly root: Element | null = null;
   readonly rootMargin = '';
+  readonly scrollMargin = '';
   readonly thresholds: readonly number[] = [];
   observe(): void {}
   unobserve(): void {}

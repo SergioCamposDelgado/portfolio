@@ -10,18 +10,32 @@ describe('Portfolio App', () => {
     document.documentElement.lang = 'es';
   });
 
-  it('renders identity, headline, and switches languages between ES and EN', async () => {
+  it('renders identity, headline, tech carousel, and switches languages between ES and EN', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(screen.getAllByText(/Sergio Campos Delgado/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Sergio Campos Delgado/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByAltText('Sergio Campos Delgado').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText('React').length).toBeGreaterThan(0);
+    expect(screen.queryByText(/BotCoin/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/IA y Big Data/i)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/Ingebau Soluciones de Medida SL/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('link', { name: /Nova Energia Trading SL — LinkedIn/i }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/company/nova-energ%C3%ADa-trading-sl/home/',
+    );
+    expect(
+      screen.getByRole('link', { name: /Ingebau Soluciones de Medida SL — LinkedIn/i }),
+    ).toHaveAttribute('href', 'https://www.linkedin.com/company/ingebau/home/');
 
     // Explicitly switch to English
     await user.click(screen.getByRole('button', { name: /^en$/i }));
     expect(document.documentElement.lang).toBe('en');
     expect(
       await screen.findByRole('heading', {
-        name: /I build real-time systems that handle energy, money, and mission-critical data/i,
+        name: /I build real-time software for the energy market/i,
       }),
     ).toBeInTheDocument();
 
@@ -30,7 +44,7 @@ describe('Portfolio App', () => {
     expect(document.documentElement.lang).toBe('es');
     expect(
       await screen.findByRole('heading', {
-        name: /Construyo sistemas en tiempo real que operan dinero, energía y datos críticos/i,
+        name: /Desarrollo software en tiempo real para el sector energético/i,
       }),
     ).toBeInTheDocument();
   });
@@ -51,73 +65,161 @@ describe('Portfolio App', () => {
     expect(localStorage.getItem('scd-theme')).toBe('dark');
   });
 
-  it('switches profile lens between Full Stack and Energy Markets', async () => {
+  it('switches profile lens and updates the direct CV PDF link by language', async () => {
     const user = userEvent.setup();
     localStorage.setItem('scd-lang', 'es');
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /Mercado Eléctrico/i }));
+    expect(screen.getByRole('link', { name: /Ver CV \(PDF\)/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('CV_Sergio_Campos_Delgado_Desarrollador_Full_Stack.pdf'),
+    );
+
+    await user.click(screen.getByRole('button', { name: /^Mercado Eléctrico$/i }));
     expect(
       await screen.findByRole('heading', {
-        name: /Operativa de mercado eléctrico reforzada con ingeniería de datos/i,
+        name: /Operativa de mercado eléctrico apoyada en datos y código/i,
       }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Ver CV \(PDF\)/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('CV_Sergio_Campos_Delgado_Operador_Mercado.pdf'),
+    );
+
+    // Switching to English swaps the PDF target to the EN Market Operator PDF
+    await user.click(screen.getByRole('button', { name: /^en$/i }));
+    expect(await screen.findByRole('link', { name: /View CV \(PDF\)/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('CV_Sergio_Campos_Delgado_Market_Operator.pdf'),
+    );
   });
 
-  it('filters projects and opens/closes the architecture case-study modal', async () => {
+  it('opens and closes project detail modals for private and open-source projects', async () => {
     const user = userEvent.setup();
     localStorage.setItem('scd-lang', 'en');
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'DevOps & Cloud' }));
-    expect(screen.getByText('OCI Auto-Retry')).toBeInTheDocument();
-    await waitFor(() => {
-      expect(screen.queryByText('MusicStream')).not.toBeInTheDocument();
-    });
+    const detailButtons = screen.getAllByRole('button', { name: /View details/i });
+    expect(detailButtons).toHaveLength(3);
 
-    const inspectButtons = screen.getAllByRole('button', { name: /Inspect case study/i });
-    await user.click(inspectButtons[0]);
-
-    const botcoinDialog = await screen.findByRole('dialog', { name: /BotCoin/i });
-    expect(within(botcoinDialog).getByText(/Architecture/i)).toBeInTheDocument();
-    expect(within(botcoinDialog).getByText(/not publicly available/i)).toBeInTheDocument();
+    // First project: Energy Trading Platform (private production)
+    await user.click(detailButtons[0]);
+    const energyDialog = await screen.findByRole('dialog', { name: /Energy Trading Platform/i });
+    expect(within(energyDialog).getByText(/Architecture/i)).toBeInTheDocument();
+    expect(
+      within(energyDialog).getByText(/private for confidentiality reasons/i),
+    ).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
-    await user.click(inspectButtons[1]);
+    // Second project: OCI Auto-Retry (open source)
+    await user.click(detailButtons[1]);
     const ociDialog = await screen.findByRole('dialog', { name: /OCI Auto-Retry/i });
-    expect(within(ociDialog).getByRole('link', { name: /Source code/i })).toHaveAttribute(
+    expect(within(ociDialog).getByRole('link', { name: /View on GitHub/i })).toHaveAttribute(
       'href',
       'https://github.com/SergioCamposDelgado/oci-auto-retry',
     );
-
-    await user.keyboard('{Escape}');
-    await waitFor(() => {
-      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    });
   });
 
-  it('opens the CV download modal with both tailored PDF options', async () => {
+  it('opens language-appropriate CV PDFs in a new tab from Contact and Navbar', async () => {
     const user = userEvent.setup();
     localStorage.setItem('scd-lang', 'es');
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /Descargar CV/i }));
+    const navCv = screen.getByRole('link', { name: /CV PDF/i });
+    expect(navCv).toHaveAttribute('target', '_blank');
+    expect(navCv).toHaveAttribute(
+      'href',
+      expect.stringContaining('CV_Sergio_Campos_Delgado_Desarrollador_Full_Stack.pdf'),
+    );
 
-    const dialog = await screen.findByRole('dialog', { name: /Descargar currículum/i });
-    const links = within(dialog).getAllByRole('link');
-    expect(links).toHaveLength(2);
-    expect(links[0]).toHaveAttribute(
+    const fullstackCard = screen.getByRole('link', { name: /Desarrollador Full Stack/i });
+    expect(fullstackCard).toHaveAttribute('target', '_blank');
+    expect(fullstackCard).toHaveAttribute(
       'href',
-      expect.stringContaining('CV_Sergio_Campos_FullStack.pdf'),
+      expect.stringContaining('CV_Sergio_Campos_Delgado_Desarrollador_Full_Stack.pdf'),
     );
-    expect(links[1]).toHaveAttribute(
+
+    const marketsCard = screen.getByRole('link', { name: /Operador de Mercado Eléctrico/i });
+    expect(marketsCard).toHaveAttribute('target', '_blank');
+    expect(marketsCard).toHaveAttribute(
       'href',
-      expect.stringContaining('CV_Sergio_Campos_Operador_Electrico.pdf'),
+      expect.stringContaining('CV_Sergio_Campos_Delgado_Operador_Mercado.pdf'),
     );
+
+    // Switch to English and check EN Developer PDF link
+    await user.click(screen.getByRole('button', { name: /^en$/i }));
+    expect(await screen.findByRole('link', { name: /Full Stack Developer/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('CV_Sergio_Campos_Delgado_Full_Stack_Developer.pdf'),
+    );
+  });
+
+  it('pauses carousel on manual navigation and shows resume button + contact links', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem('scd-lang', 'es');
+    render(<App />);
+
+    const heroTabs = screen.getByRole('tablist', { name: /Categorías tecnológicas/i });
+    const stackTabs = screen.getByRole('tablist', { name: /Categorías del stack/i });
+
+    const nextBtn = screen.getByRole('button', { name: /Siguientes tecnologías/i });
+    const prevBtn = screen.getByRole('button', { name: /Tecnologías anteriores/i });
+    await user.click(nextBtn);
+    expect(within(heroTabs).getByRole('tab', { name: /Backend/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: /Reanudar carrusel/i })).toBeInTheDocument();
+
+    await user.click(prevBtn);
+    expect(within(heroTabs).getByRole('tab', { name: /Frontend/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+
+    await user.click(within(heroTabs).getByRole('tab', { name: /^Cloud$/i }));
+    expect(within(heroTabs).getByRole('tab', { name: /^Cloud$/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+
+    await user.click(within(heroTabs).getByRole('tab', { name: /^Testing$/i }));
+    expect(within(heroTabs).getByRole('tab', { name: /^Testing$/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(await screen.findByText('Bruno')).toBeInTheDocument();
+
+    await user.click(within(stackTabs).getByRole('tab', { name: /^Cloud$/i }));
+    expect(within(stackTabs).getByRole('tab', { name: /^Cloud$/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect((await screen.findAllByText("Let's Encrypt")).length).toBeGreaterThan(0);
+
+    await user.click(within(stackTabs).getByRole('tab', { name: /Testing & Ops/i }));
+    expect(within(stackTabs).getByRole('tab', { name: /Testing & Ops/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect((await screen.findAllByText('Pytest')).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('JUnit').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Vitest').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Bruno').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Git').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Bash').length).toBeGreaterThan(0);
+
+    const whatsappLinks = screen.getAllByRole('link', { name: /WhatsApp/i });
+    expect(
+      whatsappLinks.some((el) => el.getAttribute('href') === 'https://wa.me/34722381126'),
+    ).toBe(true);
+
+    const phoneLinks = screen.getAllByRole('link', { name: /Llamar|\+34 722 38 11 26/i });
+    expect(phoneLinks.some((el) => el.getAttribute('href') === 'tel:+34722381126')).toBe(true);
   });
 
   it('copies email to clipboard with visual confirmation', async () => {
@@ -133,10 +235,10 @@ describe('Portfolio App', () => {
     await user.click(screen.getByRole('button', { name: /Copy email/i }));
 
     expect(writeText).toHaveBeenCalledWith('sergiocamposdelgado06@gmail.com');
-    expect(await screen.findByText(/Email copied!/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Email copied/i)).toBeInTheDocument();
   });
 
-  it('toggles mobile overlay navigation menu', async () => {
+  it('toggles mobile overlay navigation menu and closes on Escape', async () => {
     const user = userEvent.setup();
     localStorage.setItem('scd-lang', 'en');
     render(<App />);
@@ -152,22 +254,6 @@ describe('Portfolio App', () => {
       ).not.toBeInTheDocument();
     });
 
-    // Re-open mobile menu and open CV modal from mobile drawer
-    await user.click(screen.getByRole('button', { name: /open menu/i }));
-    const mobileNavAgain = await screen.findByRole('navigation', { name: /mobile navigation/i });
-    await user.click(within(mobileNavAgain).getByRole('button', { name: /Download CV/i }));
-    expect(await screen.findByRole('dialog', { name: /Download resume/i })).toBeInTheDocument();
-    await user.keyboard('{Escape}');
-    await waitFor(() => {
-      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    });
-  });
-
-  it('closes mobile menu on Escape and supports Navbar CV button', async () => {
-    const user = userEvent.setup();
-    localStorage.setItem('scd-lang', 'es');
-    render(<App />);
-
     await user.click(screen.getByRole('button', { name: /open menu/i }));
     expect(
       await screen.findByRole('navigation', { name: /mobile navigation/i }),
@@ -178,10 +264,5 @@ describe('Portfolio App', () => {
         screen.queryByRole('navigation', { name: /mobile navigation/i }),
       ).not.toBeInTheDocument();
     });
-
-    await user.click(screen.getByRole('button', { name: /CV PDF/i }));
-    expect(
-      await screen.findByRole('dialog', { name: /Descargar currículum/i }),
-    ).toBeInTheDocument();
   });
 });
