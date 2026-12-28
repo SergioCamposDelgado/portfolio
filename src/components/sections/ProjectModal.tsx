@@ -1,7 +1,7 @@
 import { ArrowUpRight, Lock, Layers, Cpu, AlertTriangle } from 'lucide-react';
 import { Modal } from '@/components/common/Modal';
 import { TechBadge } from '@/components/common/TechBadge';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage } from '@/context/useLanguage';
 import type { ProjectItem } from '@/data/projects';
 import { UI_COPY, t } from '@/data/translations';
 

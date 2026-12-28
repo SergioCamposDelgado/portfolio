@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
 import { SectionHeading } from '@/components/common/SectionHeading';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage } from '@/context/useLanguage';
 import { PROFILE } from '@/data/profile';
 import { WHATSAPP_ICON } from '@/data/techIcons';
 import { UI_COPY, t } from '@/data/translations';

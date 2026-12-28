@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDownRight, ExternalLink, MapPin } from 'lucide-react';
 import { SocialIconButtons } from '@/components/common/SocialIconButtons';
 import { TechCarousel } from '@/components/sections/TechCarousel';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage } from '@/context/useLanguage';
 import { PROFILE, type ProfileLens } from '@/data/profile';
 import { UI_COPY, t } from '@/data/translations';
 import { assetUrl } from '@/utils/assetUrl';

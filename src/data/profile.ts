@@ -1,4 +1,4 @@
-import type { Language } from '@/context/LanguageContext';
+import type { Language } from '@/context/useLanguage';
 
 export type ProfileLens = 'fullstack' | 'markets';
 
@@ -38,8 +38,8 @@ export interface EducationItem {
   institution: string;
   degree: LocalizedText;
   period: LocalizedText;
-  grade?: LocalizedText;
-  status: 'in-progress' | 'completed';
+  grade: LocalizedText;
+  status: 'completed';
 }
 
 export const PROFILE = {

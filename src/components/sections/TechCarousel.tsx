@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { TechIcon } from '@/components/common/TechIcon';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage } from '@/context/useLanguage';
 import { TECH_STACK_SLIDES, type TechSlide } from '@/data/techIcons';
 import { t } from '@/data/translations';
 

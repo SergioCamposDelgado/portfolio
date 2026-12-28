@@ -1,7 +1,7 @@
 import { ArrowUpRight, Calendar, MapPin } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
 import { SectionHeading } from '@/components/common/SectionHeading';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage } from '@/context/useLanguage';
 import { EXPERIENCE } from '@/data/profile';
 import { UI_COPY, t } from '@/data/translations';
 import { assetUrl } from '@/utils/assetUrl';

@@ -1,16 +1,7 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-
-export type Language = 'es' | 'en';
-
-interface LanguageContextValue {
-  lang: Language;
-  setLang: (lang: Language) => void;
-  toggleLang: () => void;
-}
+import { useEffect, useState, type ReactNode } from 'react';
+import { LanguageContext, type Language } from '@/context/useLanguage';
 
 const STORAGE_KEY = 'scd-lang';
-
-const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 function resolveInitialLanguage(): Language {
   try {
@@ -25,6 +16,9 @@ function resolveInitialLanguage(): Language {
   }
 }
 
+/**
+ * Provides persisted ES/EN language state and synchronizes `<html lang>`.
+ */
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>(resolveInitialLanguage);
 
@@ -38,20 +32,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const setLang = (next: Language) => setLangState(next);
-  const toggleLang = () => setLangState((prev) => (prev === 'es' ? 'en' : 'es'));
 
-  return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang }}>
-      {children}
-    </LanguageContext.Provider>
-  );
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useLanguage(): LanguageContextValue {
-  const ctx = useContext(LanguageContext);
-  if (!ctx) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
-  return ctx;
+  return <LanguageContext.Provider value={{ lang, setLang }}>{children}</LanguageContext.Provider>;
 }

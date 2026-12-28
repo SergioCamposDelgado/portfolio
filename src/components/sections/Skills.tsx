@@ -2,7 +2,7 @@ import { GraduationCap, Zap } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { TechCarousel } from '@/components/sections/TechCarousel';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage } from '@/context/useLanguage';
 import { EDUCATION } from '@/data/profile';
 import { UI_COPY, t } from '@/data/translations';
 
@@ -47,18 +47,14 @@ export function Skills() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs text-muted">{t(edu.period, lang)}</span>
                     <span className="rounded-full border border-line bg-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted">
-                      {edu.status === 'in-progress'
-                        ? t(UI_COPY.skills.inProgress, lang)
-                        : t(UI_COPY.skills.completed, lang)}
+                      {t(UI_COPY.skills.completed, lang)}
                     </span>
                   </div>
                   <h3 className="mt-3 text-lg font-semibold text-ink">{t(edu.degree, lang)}</h3>
                   <p className="mt-1.5 text-sm font-medium text-ink/80">{edu.institution}</p>
-                  {edu.grade && (
-                    <p className="mt-2 font-mono text-xs font-semibold text-accent">
-                      {t(edu.grade, lang)}
-                    </p>
-                  )}
+                  <p className="mt-2 font-mono text-xs font-semibold text-accent">
+                    {t(edu.grade, lang)}
+                  </p>
                 </div>
               ))}
             </div>

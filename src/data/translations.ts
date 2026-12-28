@@ -1,4 +1,4 @@
-import type { Language } from '@/context/LanguageContext';
+import type { Language } from '@/context/useLanguage';
 import type { LocalizedText } from '@/data/profile';
 
 export const UI_COPY = {

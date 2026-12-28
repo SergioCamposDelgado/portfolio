@@ -1,5 +1,5 @@
 import { SocialIconButtons } from '@/components/common/SocialIconButtons';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage } from '@/context/useLanguage';
 import { UI_COPY, t } from '@/data/translations';
 
 export function Footer() {

@@ -5,7 +5,7 @@ import { Reveal } from '@/components/common/Reveal';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { TechBadge } from '@/components/common/TechBadge';
 import { ProjectModal } from '@/components/sections/ProjectModal';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage } from '@/context/useLanguage';
 import { PROJECTS, type ProjectItem } from '@/data/projects';
 import { UI_COPY, t } from '@/data/translations';
 

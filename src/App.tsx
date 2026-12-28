@@ -8,7 +8,8 @@ import { Experience } from '@/components/sections/Experience';
 import { Hero } from '@/components/sections/Hero';
 import { Projects } from '@/components/sections/Projects';
 import { Skills } from '@/components/sections/Skills';
-import { LanguageProvider, useLanguage } from '@/context/LanguageContext';
+import { LanguageProvider } from '@/context/LanguageContext';
+import { useLanguage } from '@/context/useLanguage';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { PROFILE, type ProfileLens } from '@/data/profile';
 import { UI_COPY, t } from '@/data/translations';
@@ -18,7 +19,7 @@ function PortfolioContent() {
   const { lang } = useLanguage();
   const [lens, setLens] = useState<ProfileLens>('fullstack');
 
-  const activeCv = PROFILE.cvs.find((cv) => cv.id === lens) ?? PROFILE.cvs[0];
+  const activeCv = lens === 'markets' ? PROFILE.cvs[1] : PROFILE.cvs[0];
   const cvHref = assetUrl(activeCv.paths[lang]);
 
   return (
