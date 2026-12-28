@@ -1,5 +1,5 @@
 services:
-  web:
+  portfolio:
     image: ${PORTFOLIO_IMAGE:-ghcr.io/sergiocamposdelgado/portfolio:main}
     container_name: portfolio-web
     restart: unless-stopped
@@ -7,7 +7,7 @@ services:
     expose:
       - '80'
     networks:
-      - servicios_net
+      - default
     healthcheck:
       test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1/healthz | grep -q ok || exit 1']
       interval: 30s
@@ -16,5 +16,6 @@ services:
       start_period: 10s
 
 networks:
-  servicios_net:
+  default:
+    name: servicios_net
     external: true

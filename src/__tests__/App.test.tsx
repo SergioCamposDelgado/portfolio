@@ -100,7 +100,7 @@ describe('Portfolio App', () => {
     render(<App />);
 
     const detailButtons = screen.getAllByRole('button', { name: /View details/i });
-    expect(detailButtons).toHaveLength(3);
+    expect(detailButtons).toHaveLength(4);
 
     // First project: Energy Trading Platform (private production)
     await user.click(detailButtons[0]);
@@ -121,6 +121,18 @@ describe('Portfolio App', () => {
     expect(within(ociDialog).getByRole('link', { name: /View on GitHub/i })).toHaveAttribute(
       'href',
       'https://github.com/SergioCamposDelgado/oci-auto-retry',
+    );
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    // Fourth project: Portfolio Web (open source, self-hosted)
+    await user.click(detailButtons[3]);
+    const portfolioDialog = await screen.findByRole('dialog', { name: /Portfolio Web/i });
+    expect(within(portfolioDialog).getByRole('link', { name: /View on GitHub/i })).toHaveAttribute(
+      'href',
+      'https://github.com/SergioCamposDelgado/portfolio',
     );
   });
 

@@ -59,8 +59,8 @@ pnpm build        # Code-split production bundle to dist/
 The application ships as a multi-stage container (`node:22-alpine` builder → `nginx:1.27-alpine` runtime) targeting `linux/arm64`:
 
 1. **Nginx hardening & caching ([`nginx.conf`](nginx.conf)):** security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), gzip compression, 1-year `immutable` cache for hashed `/assets/`, `/healthz` endpoint, and SPA fallback.
-2. **Isolated Compose stack ([`docker-compose.prod.yml`](docker-compose.prod.yml)):** attaches to the shared external `servicios_net` network without exposing host ports, fronted by **Nginx Proxy Manager** with automated **Let's Encrypt TLS** certificates.
-3. **Automated CI/CD ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):** runs quality gates (`ci`), builds and pushes `linux/arm64` images to GHCR, and deploys over SSH (`GHCR_TOKEN` optional login + `docker compose -p portfolio up -d --no-deps web`) without touching sibling containers. See [`deploy/NPM_SETUP.md`](deploy/NPM_SETUP.md).
+2. **Isolated Compose stack ([`docker-compose.prod.yml`](docker-compose.prod.yml)):** attaches to the shared external `servicios_net` network without exposing host ports, fronted by **Nginx Proxy Manager** with automated **Let's Encrypt TLS** certificates and grouped under `servicios` in **Dozzle**.
+3. **Automated CI/CD ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):** runs quality gates (`ci`), builds and pushes `linux/arm64` images to GHCR, and deploys over SSH (`GHCR_TOKEN` optional login + `docker compose -p servicios up -d --no-deps portfolio`) without touching sibling containers. See [`deploy/NPM_SETUP.md`](deploy/NPM_SETUP.md).
 
 ---
 

@@ -16,7 +16,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="border-b border-line py-20 sm:py-24 lg:min-h-[1080px] lg:py-28"
+      className="border-b border-line py-20 sm:py-24 lg:min-h-[1320px] lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -29,7 +29,7 @@ export function Projects() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:min-h-[584px] lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_1fr_auto] lg:gap-y-0">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {PROJECTS.map((project, idx) => {
             const isPublic = project.visibility === 'open-source';
             const accentClass = project.accentColor === 'emerald' ? 'text-accent' : 'text-amber';
@@ -41,7 +41,7 @@ export function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="card-surface group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 hover:-translate-y-1 sm:p-7 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-y-0"
+                className="card-surface group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 hover:-translate-y-1 sm:p-7"
               >
                 {/* Row 1: Header line */}
                 <div className="flex flex-wrap items-center gap-3 self-start">
@@ -94,8 +94,8 @@ export function Projects() {
                   ))}
                 </div>
 
-                {/* Row 5: Actions — aligned to top of Row 5 baseline across all 3 cards */}
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1 lg:mt-0 lg:self-start">
+                {/* Row 5: Actions — aligned cleanly at the bottom of each card */}
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setSelected(project)}

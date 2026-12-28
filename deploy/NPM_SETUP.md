@@ -6,20 +6,16 @@ This repository ships an **automated ARM64 deployment pipeline** modeled after t
 
 ## Server Setup (one-time)
 
-### 1. Create the isolated stack directory
+### 1. Register the service inside `/home/ubuntu/servicios`
 
-Never use `-p servicios` or `--remove-orphans` so existing sibling services (`npm`, `dozzle`, etc.) are never touched.
+Never use `--remove-orphans` so sibling services (`npm`, `dozzle`, `pufferpanel`) are never touched, and include it in `/home/ubuntu/servicios/docker-compose.yml` so Dozzle groups `portfolio-web` inside `servicios`:
 
 ```bash
 mkdir -p /home/ubuntu/servicios/services/portfolio
-```
-
-Copy `docker-compose.prod.yml` as `docker-compose.yml` inside that directory:
-
-```bash
-cd /home/ubuntu/servicios/services/portfolio
-# Paste docker-compose.prod.yml contents into docker-compose.yml
-docker compose -p portfolio up -d
+# Copy docker-compose.prod.yml into /home/ubuntu/servicios/services/portfolio/docker-compose.yml
+# Add `- services/portfolio/docker-compose.yml` under `include:` in /home/ubuntu/servicios/docker-compose.yml
+cd /home/ubuntu/servicios
+docker compose -p servicios up -d --no-deps portfolio
 ```
 
 ### 2. Add a Proxy Host in Nginx Proxy Manager (`npm`)
@@ -45,5 +41,5 @@ In **Repository Settings → Secrets and variables → Actions**:
 
 **Variables (optional):**
 
-- `DEPLOY_PATH` — Defaults to `/home/ubuntu/servicios/services/portfolio`
+- `DEPLOY_PATH` — Defaults to `/home/ubuntu/servicios`
 - `GHCR_USER` — Defaults to repository owner (`SergioCamposDelgado`)

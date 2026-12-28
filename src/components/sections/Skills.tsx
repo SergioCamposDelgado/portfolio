@@ -7,8 +7,8 @@ import { EDUCATION } from '@/data/profile';
 import { UI_COPY, t } from '@/data/translations';
 
 const DOMAIN_STRENGTHS = {
-  es: ['OMIE Spot · MIBEL · ESIOS', 'Tiempo real (SSE)', 'Dozzle (logs)', 'Soporte en producción'],
-  en: ['OMIE Spot · MIBEL · ESIOS', 'Real-time (SSE)', 'Dozzle (logs)', 'Production support'],
+  es: ['OMIE Spot · MIBEL · ESIOS', 'Tiempo real (SSE)', 'Pandas · Redis', 'Soporte en producción'],
+  en: ['OMIE Spot · MIBEL · ESIOS', 'Real-time (SSE)', 'Pandas · Redis', 'Production support'],
 };
 
 export function Skills() {
@@ -68,8 +68,8 @@ export function Skills() {
               </p>
               <p className="text-sm leading-relaxed text-muted">
                 {lang === 'es'
-                  ? 'Conocimiento directo de la operativa diaria del mercado eléctrico español, monitorización de contenedores y resolución de incidencias en entornos con usuarios activos.'
-                  : 'Hands-on experience in daily Spanish electricity market operations, container log monitoring, and live incident resolution with active users.'}
+                  ? 'Conocimiento directo de la operativa diaria del mercado eléctrico español, automatización de procesos y resolución de incidencias en entornos con usuarios activos.'
+                  : 'Hands-on experience in daily Spanish electricity market operations, process automation, and live incident resolution with active users.'}
               </p>
               <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
                 {DOMAIN_STRENGTHS[lang].map((item) => (

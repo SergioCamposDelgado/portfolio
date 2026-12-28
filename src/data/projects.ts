@@ -51,8 +51,8 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Built out of a real operational need to bring multi-source market data into one fast, reliable tool. Much of the tracking and validation used to rely on manual steps; now trading across all OMIE spot markets can be monitored and updated live without losing time inside tight windows.',
     },
     description: {
-      es: 'La desarrollo y mantengo en Nova Energia Trading (antes Ingebau). Reúne flujos de datos procesados con Pandas, paneles interactivos en React y filtrado en servidor para todos los mercados spot de OMIE. Por confidencialidad no se publica código fuente ni datos internos.',
-      en: 'Built and maintained at Nova Energia Trading (formerly Ingebau). Brings together live Pandas-processed data, interactive React views, and server-side filtering across all OMIE spot markets. Source code and internal data stay private for confidentiality.',
+      es: 'Proyecto iniciado en Ingebau Soluciones de Medida SL y continuado en Nova Energia Trading SL tras la subrogación. Reúne flujos de datos procesados con Pandas, paneles interactivos en React y filtrado en servidor para todos los mercados spot de OMIE. Por confidencialidad no se publica código fuente ni datos internos.',
+      en: 'Started at Ingebau Soluciones de Medida SL and continued at Nova Energia Trading SL after the subrogation. Brings together live Pandas-processed data, interactive React views, and server-side filtering across all OMIE spot markets. Source code and internal data stay private for confidentiality.',
     },
     highlights: {
       es: [
@@ -241,6 +241,81 @@ export const PROJECTS: ProjectItem[] = [
       'Docker',
     ],
     githubUrl: 'https://github.com/SergioCamposDelgado/MusicStream',
+    accentColor: 'emerald',
+  },
+  {
+    id: 'portfolio-web',
+    index: '04',
+    title: 'Portfolio Web',
+    subtitle: {
+      es: 'Esta misma web · TypeScript, Docker ARM64 y servidor propio',
+      en: 'This site itself · TypeScript, Docker ARM64 & self-hosting',
+    },
+    visibility: 'open-source',
+    role: {
+      es: 'Proyecto propio · Autoalojado',
+      en: 'Personal project · Self-hosted',
+    },
+    featured: true,
+    summary: {
+      es: 'Esta misma página: construida en TypeScript estricto con tests al 100 % y autoalojada en mi servidor Linux ARM64 con Docker, TLS y logs en Dozzle.',
+      en: 'This very site: built in strict TypeScript with 100% test coverage and self-hosted on my Linux ARM64 server using Docker, TLS, and Dozzle logs.',
+    },
+    purpose: {
+      es: 'La desarrollé para demostrar en un proyecto real lo que no cabe en un CV estático: arquitectura limpia en React y TypeScript, cambio dinámico de enfoque e idioma con cuatro PDFs ATS, tests al 100 % y despliegue automatizado en mi propio servidor Ubuntu sin coste de hosting.',
+      en: 'I built it to show in a live project what a static resume cannot: clean React and TypeScript architecture, dynamic language/profile switching across four ATS PDFs, 100% test coverage, and automated deployment on my own Ubuntu server at zero hosting cost.',
+    },
+    description: {
+      es: 'SPA bilingüe (ES/EN) desarrollada con React 19, TypeScript estricto y Tailwind CSS v4. Sirve los estáticos desde Nginx en un contenedor Docker ARM64 detrás de Nginx Proxy Manager con certificados TLS de Let’s Encrypt y monitorización de logs mediante Dozzle.',
+      en: 'Bilingual (ES/EN) SPA built with React 19, strict TypeScript, and Tailwind CSS v4. Served by Nginx inside a linux/arm64 Docker container behind Nginx Proxy Manager with Let’s Encrypt TLS certificates and Dozzle container log monitoring.',
+    },
+    highlights: {
+      es: [
+        'TypeScript 6 estricto, ESLint sin warnings (--max-warnings=0) y Vitest con 100 % de cobertura en líneas, ramas y funciones.',
+        'Selector bilingüe (ES/EN) y enfoque dual conectado a cuatro CVs en PDF optimizados para ATS.',
+        'Autoalojado en Linux (Ubuntu ARM64) detrás de Nginx Proxy Manager con certificados TLS automáticos de Let’s Encrypt.',
+        'CI/CD con GitHub Actions: pasa tests, compila imagen linux/arm64 en GHCR y actualiza el contenedor por SSH.',
+        'Monitorización en tiempo real de logs y estado del contenedor dentro del grupo de servicios en Dozzle.',
+      ],
+      en: [
+        'Strict TypeScript 6, zero-warning ESLint (--max-warnings=0), and Vitest enforcing 100% line, branch, and function coverage.',
+        'Bilingual (ES/EN) switcher and dual profile lens wired directly to four ATS-friendly PDF resumes.',
+        'Self-hosted on Linux (Ubuntu ARM64) behind Nginx Proxy Manager with automated Let’s Encrypt TLS certificates.',
+        'GitHub Actions CI/CD: validates checks, builds a linux/arm64 image in GHCR, and recreates the service over SSH.',
+        'Real-time container log and health monitoring inside Dozzle under the shared servicios stack.',
+      ],
+    },
+    architecture: {
+      es: [
+        'Build multi-etapa (node:22-alpine → nginx:1.27-alpine) con cabeceras de seguridad, gzip, caché immutable y endpoint /healthz.',
+        'Integrado en el stack Compose compartido (`servicios_net`) sin exponer puertos al host.',
+      ],
+      en: [
+        'Multi-stage build (node:22-alpine → nginx:1.27-alpine) with security headers, gzip, immutable asset caching, and /healthz check.',
+        'Registered inside the shared Compose stack (`servicios_net`) without exposing host ports.',
+      ],
+    },
+    challenges: {
+      es: 'Mantener una interfaz bilingüe sin saltos de diseño en móvil ni escritorio mientras todo el flujo (CI, build ARM64 y despliegue SSH) queda automatizado.',
+      en: 'Keeping a bilingual interface free of layout shifts across mobile and desktop while automating CI, ARM64 builds, and SSH deploys end to end.',
+    },
+    metrics: [
+      { label: { es: 'Estado', en: 'Status' }, value: { es: 'Producción', en: 'Production' } },
+      { label: { es: 'Cobertura', en: 'Coverage' }, value: '100%' },
+      { label: { es: 'Host', en: 'Host' }, value: 'Linux ARM64' },
+    ],
+    stack: [
+      'TypeScript',
+      'React 19',
+      'Tailwind CSS',
+      'Vitest',
+      'Docker',
+      'Nginx',
+      "Let's Encrypt",
+      'Linux',
+      'GitHub Actions',
+    ],
+    githubUrl: 'https://github.com/SergioCamposDelgado/portfolio',
     accentColor: 'emerald',
   },
 ];

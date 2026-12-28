@@ -126,7 +126,7 @@ jobs:
           script: |
             set -euo pipefail
 
-            DEPLOY_PATH="${{ vars.DEPLOY_PATH || '/home/ubuntu/servicios/services/portfolio' }}"
+            DEPLOY_PATH="${{ vars.DEPLOY_PATH || '/home/ubuntu/servicios' }}"
             if [ ! -d "$DEPLOY_PATH" ]; then
               echo "ERROR: $DEPLOY_PATH does not exist. Follow deploy/NPM_SETUP.md first."
               exit 1
@@ -140,9 +140,9 @@ jobs:
             fi
 
             cd "$DEPLOY_PATH"
-            # Dedicated project name (-p) ensures sibling stacks on the host are never touched
-            docker compose -p portfolio pull web
-            docker compose -p portfolio up -d --no-deps web
+            # Target only `portfolio` inside `servicios` (--no-deps, never --remove-orphans) so sibling containers are untouched and Dozzle groups it under `servicios`
+            docker compose -p servicios pull portfolio
+            docker compose -p servicios up -d --no-deps portfolio
             docker image prune -f
 
             echo "Deployed portfolio successfully."

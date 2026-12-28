@@ -59,8 +59,8 @@ pnpm build        # Bundle de producción optimizado en dist/
 La aplicación se empaqueta como contenedor multi-etapa (`node:22-alpine` → `nginx:1.27-alpine`) para arquitectura `linux/arm64`:
 
 1. **Nginx endurecido y caché ([`nginx.conf`](nginx.conf)):** cabeceras de seguridad (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), compresión gzip, caché `immutable` de 1 año en `/assets/`, endpoint `/healthz` y fallback SPA.
-2. **Stack aislado con Docker Compose ([`docker-compose.prod.yml`](docker-compose.prod.yml)):** conectado a la red externa compartida `servicios_net` sin exponer puertos en el host, detrás de **Nginx Proxy Manager** con certificados **Let's Encrypt TLS** automáticos.
-3. **CI/CD automático ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):** ejecuta primero las puertas de calidad (`ci`), compila y publica la imagen `linux/arm64` en GHCR y despliega por SSH (`GHCR_TOKEN` opcional + `docker compose -p portfolio up -d --no-deps web`) sin afectar al resto de contenedores del servidor. Más detalle en [`deploy/NPM_SETUP.md`](deploy/NPM_SETUP.md).
+2. **Stack aislado con Docker Compose ([`docker-compose.prod.yml`](docker-compose.prod.yml)):** conectado a la red externa compartida `servicios_net` sin exponer puertos en el host, detrás de **Nginx Proxy Manager** con certificados **Let's Encrypt TLS** automáticos y agrupado bajo `servicios` en **Dozzle**.
+3. **CI/CD automático ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):** ejecuta primero las puertas de calidad (`ci`), compila y publica la imagen `linux/arm64` en GHCR y despliega por SSH (`GHCR_TOKEN` opcional + `docker compose -p servicios up -d --no-deps portfolio`) sin afectar al resto de contenedores del servidor. Más detalle en [`deploy/NPM_SETUP.md`](deploy/NPM_SETUP.md).
 
 ---
 
